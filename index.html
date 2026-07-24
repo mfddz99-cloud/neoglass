@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Neo-Glass Identity Card</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet" />
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class'
+        };
+    </script>
+
+    <style>
+        body {
+            font-family: 'Space Grotesk', sans-serif;
+        }
+    </style>
+</head>
+<body class="relative overflow-hidden min-h-screen bg-white text-slate-900 dark:bg-slate-950 dark:text-white flex items-center justify-center p-6 transition-colors duration-500">
+    <div class="pointer-events-none absolute -top-20 -left-20 h-72 w-72 rounded-full bg-indigo-500/30 blur-[120px] mix-blend-overlay"></div>
+    <div class="pointer-events-none absolute -bottom-24 -right-16 h-80 w-80 rounded-full bg-cyan-400/20 blur-[140px] opacity-70 mix-blend-overlay"></div>
+
+    <button
+        id="themeToggle"
+        type="button"
+        class="absolute top-5 right-5 px-4 py-2 rounded-xl bg-slate-900 text-white dark:bg-white dark:text-slate-900 shadow-md shadow-slate-300/70 dark:shadow-indigo-500/30 hover:scale-105 active:scale-95 transition"
+        aria-label="Toggle theme"
+    >
+        Toggle Theme
+    </button>
+
+    <article class="group relative w-full max-w-md rounded-3xl p-7 sm:p-8 bg-white/10 backdrop-blur-md ring-1 ring-inset ring-white/20 border border-white/20 shadow-xl shadow-slate-300/60 dark:shadow-indigo-500/30 transition-all duration-300 hover:shadow-2xl hover:shadow-indigo-500/30">
+        <div class="mb-6 flex items-center gap-2">
+            <span class="relative flex h-3 w-3">
+                <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75"></span>
+                <span class="relative inline-flex h-3 w-3 rounded-full bg-emerald-500"></span>
+            </span>
+            <span class="text-xs font-bold uppercase tracking-[0.2em] text-emerald-700 dark:text-emerald-400">Live for Hire</span>
+        </div>
+
+        <h1 class="mb-2 text-4xl sm:text-5xl font-extrabold leading-tight bg-gradient-to-r from-indigo-500 to-purple-500 bg-clip-text text-transparent">
+            Alex Devman
+        </h1>
+        <p class="mb-8 text-sm sm:text-base font-medium text-slate-700 dark:text-slate-300">
+            Full Stack Engineer &amp; UI Designer
+        </p>
+
+        <div class="mb-8">
+            <div class="mb-3 text-xs uppercase tracking-[0.15em] text-slate-600 dark:text-slate-400">Skill Tags</div>
+            <div class="flex flex-wrap gap-2 text-xs font-semibold">
+                <span class="peer/react rounded-full bg-slate-200/90 px-3 py-1 text-slate-800 dark:bg-slate-800 dark:text-slate-100 hover:opacity-100 transition-opacity">React</span>
+                <span class="peer/tw rounded-full bg-slate-200/90 px-3 py-1 text-slate-800 dark:bg-slate-800 dark:text-slate-100 peer-hover/react:opacity-50 hover:opacity-100 transition-opacity">Tailwind</span>
+                <span class="peer/node rounded-full bg-slate-200/90 px-3 py-1 text-slate-800 dark:bg-slate-800 dark:text-slate-100 peer-hover/react:opacity-50 peer-hover/tw:opacity-50 hover:opacity-100 transition-opacity">Node.js</span>
+                <span class="rounded-full bg-slate-200/90 px-3 py-1 text-slate-800 dark:bg-slate-800 dark:text-slate-100 peer-hover/react:opacity-50 peer-hover/tw:opacity-50 peer-hover/node:opacity-50 hover:opacity-100 transition-opacity">UI Motion</span>
+            </div>
+        </div>
+
+        <div class="mb-8 flex items-center gap-3">
+            <a href="#" class="grid h-10 w-10 place-items-center rounded-xl bg-white/60 dark:bg-slate-900/60 text-slate-700 dark:text-slate-100 shadow transition duration-200 hover:scale-110 hover:shadow-lg hover:shadow-indigo-500/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 active:scale-95" aria-label="GitHub">
+                GH
+            </a>
+            <a href="#" class="grid h-10 w-10 place-items-center rounded-xl bg-white/60 dark:bg-slate-900/60 text-slate-700 dark:text-slate-100 shadow transition duration-200 hover:scale-110 hover:shadow-lg hover:shadow-indigo-500/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 active:scale-95" aria-label="LinkedIn">
+                IN
+            </a>
+            <a href="#" class="grid h-10 w-10 place-items-center rounded-xl bg-white/60 dark:bg-slate-900/60 text-slate-700 dark:text-slate-100 shadow transition duration-200 hover:scale-110 hover:shadow-lg hover:shadow-indigo-500/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 active:scale-95" aria-label="Dribbble">
+                DB
+            </a>
+        </div>
+
+        <button class="w-full rounded-2xl bg-indigo-600 py-4 font-bold text-white shadow-lg shadow-indigo-500/30 transition duration-300 group-hover:animate-pulse group-hover:bg-indigo-500">
+            Follow
+        </button>
+    </article>
+
+    <script>
+        const toggleButton = document.getElementById('themeToggle');
+        toggleButton.addEventListener('click', () => {
+            document.documentElement.classList.toggle('dark');
+        });
+    </script>
+</body>
+</html>
